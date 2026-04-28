@@ -16,9 +16,6 @@ class Settings(BaseSettings):
     qdrant_host: str = "localhost"
     qdrant_port: int = 6333
 
-    redis_host: str = "localhost"
-    redis_port: int = 6379
-
     llm_api_key: str = "sk-xxx"
     llm_model: str = "MiniMax-M2.7"
     llm_base_url: str = "https://api.minimaxi.com/v1"

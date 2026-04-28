@@ -9,7 +9,6 @@
 | 后端框架 | Python + FastAPI | API 服务 |
 | 向量数据库 | Qdrant | 语义向量存储与 ANN 检索 |
 | 关系数据库 | MySQL 8.0 | 商品结构化数据 + 会话持久化 |
-| 缓存 | Redis | 会话缓存 |
 | Embedding | BAAI/bge-large-zh-v1.5 | 文本向量化 (dim=1024, COSINE) |
 | LLM | MiniMax-M2.7 | 答案生成 |
 | 前端 | 纯 HTML + CSS + JS | 聊天界面（无框架依赖） |
@@ -129,7 +128,7 @@ shopguide-rag/
 │   ├── core/
 │   │   ├── retriever.py         # 混合检索（向量+关键词+RRF）
 │   │   ├── generator.py         # LLM 答案生成（支持流式）
-│   │   └── session.py           # 会话管理（MySQL + Redis + 内存降级）
+│   │   └── session.py           # 会话管理（MySQL + 内存降级）
 │   ├── models/
 │   │   ├── embedding.py         # BGE 模型封装
 │   │   ├── vector_store.py      # Qdrant 客户端封装

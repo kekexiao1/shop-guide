@@ -33,23 +33,8 @@ class ChatSession:
 
 class SessionManager:
     def __init__(self):
-        self._redis = None
         self._memory: dict[str, ChatSession] = {}
-        self._try_connect_redis()
         self._ensure_mysql_table()
-
-    def _try_connect_redis(self):
-        try:
-            import redis as redis_mod
-            self._redis = redis_mod.Redis(
-                host=settings.redis_host,
-                port=settings.redis_port,
-                decode_responses=True,
-                socket_connect_timeout=2,
-            )
-            self._redis.ping()
-        except Exception:
-            self._redis = None
 
     def _ensure_mysql_table(self):
         try:
@@ -76,9 +61,6 @@ class SessionManager:
             cursorclass=pymysql.cursors.DictCursor,
         )
 
-    def _redis_key(self, session_id: str) -> str:
-        return f"session:{session_id}"
-
     def get_or_create(self, session_id: str) -> ChatSession:
         session = ChatSession(session_id)
 
@@ -95,15 +77,6 @@ class SessionManager:
                 conn.close()
         except Exception:
             pass
-
-        if self._redis:
-            try:
-                data = self._redis.get(self._redis_key(session_id))
-                if data:
-                    session.history = json.loads(data)
-                    return session
-            except Exception:
-                pass
 
         if session_id in self._memory:
             return self._memory[session_id]
@@ -126,17 +99,12 @@ class SessionManager:
                     """
                     cursor.execute(sql, (session.session_id, title, data, title, data))
                     conn.commit()
+                    return
             finally:
                 conn.close()
         except Exception:
             pass
 
-        if self._redis:
-            try:
-                self._redis.set(self._redis_key(session.session_id), data)
-                return
-            except Exception:
-                pass
         self._memory[session.session_id] = session
 
     def list_sessions(self, limit: int = 20, offset: int = 0) -> dict:
@@ -185,11 +153,3 @@ class SessionManager:
         except Exception:
             pass
         self._memory.pop(session_id, None)
-        if self._redis:
-            try:
-                self._redis.delete(self._redis_key(session_id))
-            except Exception:
-                pass
-
-
-
