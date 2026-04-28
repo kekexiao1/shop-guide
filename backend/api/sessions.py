@@ -1,4 +1,4 @@
-from fastapi import APIRouter, HTTPException
+from fastapi import APIRouter, HTTPException, Query
 from backend.core.session import SessionManager
 
 router = APIRouter(prefix="/api/sessions")
@@ -6,8 +6,8 @@ _session_mgr = SessionManager()
 
 
 @router.get("")
-def list_sessions():
-    return _session_mgr.list_sessions()
+def list_sessions(limit: int = Query(20, ge=1, le=50), offset: int = Query(0, ge=0)):
+    return _session_mgr.list_sessions(limit=limit, offset=offset)
 
 
 @router.get("/{session_id}")

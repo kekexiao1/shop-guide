@@ -70,26 +70,3 @@ class LLMService:
             raise RuntimeError(f"API 调用失败: {e}")
 
 
-if __name__ == "__main__":
-    key_preview = settings.llm_api_key[:8] + "..." if settings.llm_api_key != "sk-xxx" else "未配置(使用默认值 sk-xxx)"
-    print(f"[诊断] LLM_API_KEY: {key_preview}")
-    print(f"[诊断] LLM_BASE_URL: {settings.llm_base_url}")
-    print(f"[诊断] LLM_MODEL: {settings.llm_model}")
-    print()
-
-    llm = LLMService()
-
-    system = "你是一个简洁的助手，请用一句话回答问题。"
-    user = "中国首都是哪里？"
-
-    try:
-        answer = llm.generate(system, user)
-        print(f"回答: {answer}")
-        print(f"\ntemperature 测试: 设置 temperature=0.0")
-        answer2 = llm.generate(system, user, temperature=0.0)
-        print(f"回答: {answer2}")
-        print(f"\nmax_tokens 测试: 设置 max_tokens=10")
-        answer3 = llm.generate(system, user, max_tokens=10)
-        print(f"回答: {answer3}")
-    except RuntimeError as e:
-        print(f"错误: {e}")

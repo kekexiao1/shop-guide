@@ -139,20 +139,24 @@ class SessionManager:
                 pass
         self._memory[session.session_id] = session
 
-    def list_sessions(self) -> list[dict]:
+    def list_sessions(self, limit: int = 20, offset: int = 0) -> dict:
         try:
             conn = self._mysql_conn()
             try:
                 with conn.cursor() as cursor:
+                    cursor.execute("SELECT COUNT(*) AS total FROM chat_sessions")
+                    total = cursor.fetchone()["total"]
+
                     cursor.execute(
                         "SELECT session_id, title, created_at, updated_at, JSON_LENGTH(messages) AS msg_count "
-                        "FROM chat_sessions ORDER BY created_at DESC LIMIT 50"
+                        "FROM chat_sessions ORDER BY created_at DESC LIMIT %s OFFSET %s",
+                        (limit, offset),
                     )
-                    return cursor.fetchall()
+                    return {"sessions": cursor.fetchall(), "total": total, "limit": limit, "offset": offset}
             finally:
                 conn.close()
         except Exception:
-            return []
+            return {"sessions": [], "total": 0, "limit": limit, "offset": offset}
 
     def get_messages(self, session_id: str) -> list[dict]:
         try:
@@ -188,24 +192,4 @@ class SessionManager:
                 pass
 
 
-if __name__ == "__main__":
-    mgr = SessionManager()
-    mode = "Redis" if mgr._redis else "内存(降级)"
-    print(f"[存储模式] {mode}\n")
 
-    session = mgr.get_or_create("test-session-001")
-    print(f"会话 ID: {session.session_id}")
-    print(f"历史条数: {len(session.history)}\n")
-
-    session.add_turn("你好，帮我推荐一款手机", "好的，请问您的预算是多少？")
-    session.add_turn("3000元左右", "为您推荐小米14，3999元，性价比很高。")
-    mgr.save(session)
-
-    print("=== list_sessions ===")
-    for s in mgr.list_sessions():
-        print(f"  {s['session_id']} | {s['title']} | {s['msg_count']}条")
-
-    print("\n=== get_messages ===")
-    msgs = mgr.get_messages("test-session-001")
-    for m in msgs:
-        print(f"  {m['role']}: {m['content'][:50]}")

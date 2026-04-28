@@ -34,7 +34,19 @@ body {
 .session-item:hover { background: #f0f0f0; }
 .session-item.active { background: #e3f2fd; color: #1565c0; font-weight: 600; }
 .session-item .session-title { font-size: 13px; line-height: 1.4; }
-.session-item .session-time { font-size: 11px; color: #999; margin-top: 2px; text-align: right; }
+.session-item .session-time { font-size: 11px; color: #999; margin-top: 2px; text-align: right; display: flex; justify-content: space-between; align-items: center; }
+.session-item .session-del {
+  font-size: 12px; color: #ccc; cursor: pointer; opacity: 0;
+  transition: opacity 0.15s, color 0.15s; padding: 0 2px;
+}
+.session-item:hover .session-del { opacity: 1; }
+.session-item .session-del:hover { color: #e53935; }
+.session-more {
+  text-align: center; padding: 10px; font-size: 12px; color: #1565c0;
+  cursor: pointer; border-radius: 6px; margin-top: 4px;
+}
+.session-more:hover { background: #e3f2fd; }
+.session-more-end { text-align: center; padding: 10px; font-size: 12px; color: #bbb; }
 
 /* ── Main chat area ── */
 .main { flex: 1; display: flex; flex-direction: column; min-width: 0; }
@@ -96,8 +108,26 @@ body {
 }
 .msg.assistant .bubble pre code { background: none; padding: 0; }
 .msg.assistant .bubble strong { font-weight: 600; }
-.streaming-cursor::after { content: "▊"; animation: blink 0.8s infinite; color: #1565c0; }
+.streaming-cursor::after { content: " ▊"; animation: blink 0.8s infinite; color: #1565c0; }
+.typing-dots::after {
+  content: "";
+  animation: typing 1.5s infinite;
+}
+@keyframes typing {
+  0%  { content: "."; }
+  33% { content: ".."; }
+  66% { content: "..."; }
+}
 @keyframes blink { 50% { opacity: 0; } }
+
+.session-loading {
+  text-align: center; padding: 20px; color: #999; font-size: 14px;
+}
+
+.fade-in {
+  animation: fadeIn 0.3s ease-in;
+}
+@keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
 
 /* ── Input ── */
 .input-area {

@@ -9,12 +9,16 @@ export async function api(url, opts = {}) {
   return resp;
 }
 
-export async function listSessions() {
-  return await (await api("/api/sessions")).json();
+export async function listSessions(limit = 20, offset = 0) {
+  return await (await api(`/api/sessions?limit=${limit}&offset=${offset}`)).json();
 }
 
 export async function getSession(sid) {
   return await (await api(`/api/sessions/${sid}`)).json();
+}
+
+export async function deleteSession(sid) {
+  await api(`/api/sessions/${sid}`, { method: "DELETE" });
 }
 
 export async function streamChat(query, sessionId) {

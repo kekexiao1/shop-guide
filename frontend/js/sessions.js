@@ -1,7 +1,9 @@
-import { listSessions, getSession } from "./api.js";
+import { listSessions, getSession, deleteSession } from "./api.js";
 import { renderChatMessages } from "./chat.js";
 
+const PAGE_SIZE = 20;
 let sessions = [];
+let totalSessions = 0;
 let currentSessionId = null;
 const pendingSessions = new Map(); // sid -> { created_at: Date }
 
@@ -38,10 +40,26 @@ function formatTime(isoStr) {
 
 export async function loadSessions() {
   try {
-    sessions = await listSessions();
+    const data = await listSessions(PAGE_SIZE, 0);
+    sessions = data.sessions || [];
+    totalSessions = data.total || 0;
     render();
   } catch (e) {
     console.error("loadSessions", e);
+  }
+}
+
+export async function loadMoreSessions() {
+  const hasMore = sessions.length < totalSessions;
+  if (!hasMore) return;
+  try {
+    const data = await listSessions(PAGE_SIZE, sessions.length);
+    const newList = data.sessions || [];
+    sessions = sessions.concat(newList);
+    totalSessions = data.total || totalSessions;
+    render();
+  } catch (e) {
+    console.error("loadMoreSessions", e);
   }
 }
 
@@ -69,15 +87,27 @@ export function render() {
 
   items.sort((a, b) => new Date(b.created_at) - new Date(a.created_at));
 
-  el.innerHTML = items
+  const listHtml = items
     .map(
       (item) =>
         `<div class="session-item${item.id === currentSessionId ? " active" : ""}" onclick="window.__switchSession('${item.id}')">
           <div class="session-title">${item.title}</div>
-          <div class="session-time">${formatTime(item.created_at)}</div>
+          <div class="session-time">
+            ${formatTime(item.created_at)}
+            ${item.is_pending ? "" : `<span class="session-del" onclick="event.stopPropagation();window.__deleteSession('${item.id}')">✕</span>`}
+          </div>
         </div>`
     )
     .join("");
+
+  const hasMore = sessions.length < totalSessions;
+  const moreBtn = hasMore
+    ? `<div class="session-more" onclick="window.__loadMore()">加载更多 (${sessions.length}/${totalSessions})</div>`
+    : (totalSessions > 0
+        ? `<div class="session-more-end">已加载全部 ${totalSessions} 条</div>`
+        : "");
+
+  el.innerHTML = listHtml + moreBtn;
 }
 
 export function newSession() {
@@ -98,6 +128,10 @@ export async function switchSession(sid) {
     return;
   }
 
+  const chatArea = document.getElementById("chatArea");
+  chatArea.innerHTML = '<div class="session-loading fade-in">加载历史消息...</div>';
+  render();
+
   try {
     const data = await getSession(sid);
     currentSessionId = sid;
@@ -105,8 +139,24 @@ export async function switchSession(sid) {
     render();
   } catch (e) {
     console.error(e);
+    chatArea.innerHTML = '<div class="error fade-in">加载失败，请重试</div>';
   }
+}
+
+export async function removeSession(sid) {
+  try {
+    await deleteSession(sid);
+  } catch (e) {
+    console.error(e);
+  }
+  if (sid === currentSessionId) {
+    currentSessionId = null;
+    document.getElementById("chatArea").innerHTML = "";
+  }
+  loadSessions();
 }
 
 window.__switchSession = switchSession;
 window.__newSession = newSession;
+window.__deleteSession = removeSession;
+window.__loadMore = loadMoreSessions;

@@ -54,21 +54,4 @@ class ProductRetriever:
         return result
 
 
-if __name__ == "__main__":
-    retriever = ProductRetriever()
 
-    queries = [
-        "3000元左右拍照好的手机",
-        "便宜好用的笔记本电脑",
-        "苹果平板推荐",
-    ]
-
-    for q in queries:
-        print(f"\n{'='*60}")
-        print(f"查询: {q}")
-        print(f"{'='*60}")
-        results = retriever.retrieve(q, top_k=5)
-        print(f"返回: {len(results)} 条\n")
-        for r in results:
-            print(f"  score={r['match_score']:.4f} | {r['brand']} | {r['title'][:45]} | 价格 {r['price']}")
-        print()

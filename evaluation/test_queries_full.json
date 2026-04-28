@@ -1,0 +1,27 @@
+[
+  {
+    "query": "3000元左右拍照好的手机",
+    "expected_keywords": ["像素", "摄像头", "拍照", "主摄"],
+    "intent": "recommend"
+  },
+  {
+    "query": "iPhone 15 和小米 14 拍照哪个好",
+    "expected_keywords": ["iPhone", "小米", "对比"],
+    "intent": "compare"
+  },
+  {
+    "query": "小米14的续航怎么样",
+    "expected_keywords": ["电池", "mAh", "续航", "小时"],
+    "intent": "attribute"
+  },
+  {
+    "query": "华为平板推荐",
+    "expected_keywords": ["华为", "平板", "鸿蒙", "MatePad"],
+    "intent": "recommend"
+  },
+  {
+    "query": "这款手机口碑好吗",
+    "expected_keywords": ["口碑", "评分", "优点", "不足"],
+    "intent": "review"
+  }
+]

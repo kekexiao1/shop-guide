@@ -50,20 +50,4 @@ class VectorStore:
         return formatted
 
 
-if __name__ == "__main__":
-    from backend.models.embedding import EmbeddingModel
 
-    embedder = EmbeddingModel()
-    store = VectorStore()
-
-    query = "拍照好的手机"
-    vec = embedder.encode(query)
-    results = store.search(vec, top_k=5)
-
-    print(f"查询: {query}\n")
-    print(f"{'score':<8} {'brand':<8} {'type':<8} content")
-    print("-" * 60)
-    for r in results:
-        print(f"{r['score']:<8.4f} {r['brand']:<8} {r['chunk_type']:<8} {r['content'][:50]}")
-
-    print(f"\ntop_k 验证: 返回 {len(results)} 条 (请求 5)")

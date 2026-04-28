@@ -47,8 +47,9 @@ export async function send() {
 
   appendMessage("user", query);
 
-  const { bubble } = appendMessage("assistant", "", true);
+  const { bubble } = appendMessage("assistant", '<span class="typing-dots">正在检索</span>', true);
   const full = { text: "" };
+  let firstToken = true;
 
   let sid = getCurrentSessionId();
 

@@ -72,30 +72,4 @@ class ProductDB:
         return self._execute(sql, sku_ids)
 
 
-if __name__ == "__main__":
-    db = ProductDB()
 
-    print("=== get_product 测试 ===")
-    all_skus = db._execute("SELECT sku_id FROM products LIMIT 1")
-    if all_skus:
-        pid = all_skus[0]["sku_id"]
-        prod = db.get_product(pid)
-        print(f"sku_id={pid}")
-        for k, v in prod.items():
-            print(f"  {k}: {v}")
-    else:
-        print("  products 表为空")
-
-    print("\n=== search_by_keyword 测试 ===")
-    results = db.search_by_keyword("小米")
-    print(f"搜索 '小米': 命中 {len(results)} 条")
-    for r in results[:5]:
-        print(f"  {r['sku_id'][:12]}... | {r['title'][:40]} | {r['price']}")
-
-    print("\n=== get_products_by_skus 测试 ===")
-    all_skus = db._execute("SELECT sku_id FROM products LIMIT 3")
-    sku_ids = [r["sku_id"] for r in all_skus]
-    prods = db.get_products_by_skus(sku_ids)
-    print(f"查询 {len(sku_ids)} 个 sku: 返回 {len(prods)} 条")
-    for p in prods:
-        print(f"  {p['sku_id'][:12]}... | {p['title'][:40]} | {p['brand']} | {p['price']}")
