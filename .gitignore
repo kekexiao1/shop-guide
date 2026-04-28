@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+*$py.class
+.env
+venv/
+.venv/
+data/
+qdrant_data/
+evaluation/*.html
+*.egg-info/
+dist/
+build/
+.vscode/
+.idea/
+*.swp
+.DS_Store

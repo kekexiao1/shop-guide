@@ -1,0 +1,17 @@
+[
+  {"query": "3000元左右拍照好的手机", "expected": ["手机", "拍照"], "min_expected": 3},
+  {"query": "苹果手机推荐", "expected": ["Apple", "手机"], "min_expected": 3},
+  {"query": "5000元以下的笔记本电脑", "expected": ["笔记本", "电脑"], "min_expected": 2},
+  {"query": "华为平板推荐", "expected": ["华为", "平板"], "min_expected": 3},
+  {"query": "1000元以内的耳机", "expected": ["耳机", "1000"], "min_expected": 3},
+  {"query": "小米手机性价比高的", "expected": ["小米", "手机"], "min_expected": 3},
+  {"query": "适合学生用的便宜平板", "expected": ["平板"], "min_expected": 2},
+  {"query": "vivo手机最新款", "expected": ["vivo", "手机"], "min_expected": 2},
+  {"query": "大屏幕手机推荐", "expected": ["手机", "屏幕"], "min_expected": 3},
+  {"query": "8000元以上高端手机", "expected": ["手机", "8000"], "min_expected": 2},
+  {"query": "轻薄办公笔记本电脑", "expected": ["笔记本", "电脑", "轻薄"], "min_expected": 2},
+  {"query": "OPPO手机哪款好", "expected": ["OPPO", "手机"], "min_expected": 2},
+  {"query": "续航好的手机", "expected": ["手机", "续航"], "min_expected": 3},
+  {"query": "2000-4000元性价比手机", "expected": ["手机"], "min_expected": 3},
+  {"query": "大容量存储平板", "expected": ["平板", "存储"], "min_expected": 2}
+]
